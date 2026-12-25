@@ -1,0 +1,123 @@
+/* Свои цвета, чтобы редактор читался при любой палитре сайта */
+#mBar,#mPanel,#mBubble,#mPicker,#mToast{--k:#17204a;--g:#193bc5;--l:#d6dbea;font:15px/1.4 Nunito,Arial,sans-serif;color:var(--k);letter-spacing:0;text-transform:none}
+body.mReady{padding-top:60px}
+#mBar{position:fixed;inset:0 0 auto;height:60px;z-index:60;display:flex;align-items:center;gap:8px;padding:0 16px;background:#fff;box-shadow:0 1px 0 var(--l),0 6px 18px #0002}
+#mStatus{margin-left:auto;color:#545b78;font-size:14px;text-align:right;line-height:1.2}
+.mBtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border:1px solid var(--l);border-radius:9px;background:#fff;color:var(--k);font:500 15px/1.25 Nunito,Arial,sans-serif;cursor:pointer;text-align:center}
+.mBtn svg{width:19px;height:19px}
+.mExit svg{display:none}
+.mBtn.mMain{background:var(--g);border-color:var(--g);color:#fff}
+.mBtn.mDanger{color:#a22618}
+.mBtn.mWide{width:100%}
+.mBtn:disabled{opacity:.45;cursor:default}
+.mIcon{width:40px;height:40px;border-radius:9px;display:inline-grid;place-items:center;color:var(--k);flex-shrink:0}
+.mIcon svg{width:20px;height:20px}
+.mIcon:disabled{opacity:.25;cursor:default}
+@media(hover:hover){.mBtn:not(.mMain,:disabled):hover,.mIcon:not(:disabled):hover,.mMenu button:hover,.mSpot:hover{background:#eaf0ff}.mMain:not(:disabled):hover{background:#142d91}}
+#mPanel{position:fixed;z-index:59;top:60px;right:0;bottom:0;width:min(410px,100%);background:#fafbff;border-left:1px solid var(--l);display:flex;flex-direction:column}
+.mHead{display:flex;align-items:center;gap:6px;padding:10px 10px 10px 18px;border-bottom:1px solid var(--l);background:#fff}
+body[data-head] .mHead h2{font:600 18px/1.25 Nunito,Arial,sans-serif;letter-spacing:-.01em;text-transform:none;flex:1;color:var(--k)}
+.mHead .mIcon:first-child{margin-left:-10px}
+.mBody{overflow-y:auto;overscroll-behavior:contain;padding:16px 18px 40px;flex:1;scrollbar-width:thin}
+.mBody>*+*{margin-top:14px}
+.mNote{font-size:14px;color:#545b78;text-wrap:pretty}
+.mMenu{display:block;margin:14px 0}
+.mMenu button{display:grid;grid-template-columns:1fr 22px;width:100%;text-align:left;padding:11px 6px;border-bottom:1px solid var(--l);line-height:1.3}
+.mMenu b{font-weight:600}
+.mMenu small{grid-row:2;color:#545b78;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mMenu i{grid-area:1/2/3/3;align-self:center;color:#7d86a5}
+.mField{display:block;font-size:14px;font-weight:500;color:var(--k)}
+.mBox>*+*{margin-top:12px}
+.mField small{display:block;margin-top:5px;font-size:13px;font-weight:400;color:#545b78}
+.mField textarea,#mBubble textarea{resize:vertical;line-height:1.4}
+#mPanel :is(input,select,textarea),#mBubble textarea{border-color:#b4bcd6;color:var(--k);background:#fff}
+#mPanel input[type=color]{padding:4px;height:46px;cursor:pointer}
+.mBox{border:1px solid var(--l);border-radius:12px;background:#fff;padding:12px 14px 14px;scroll-margin-top:10px}
+.mBox summary{cursor:pointer;font-weight:600;padding:4px 0}
+.mBoxHead,.mLine{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.mBoxHead b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mLine input{margin:0}
+.mTools{display:flex;flex-shrink:0}
+.mBoxHead .mTools{margin-right:-10px}
+.mPair{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+.mCheck{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;font-weight:400;cursor:pointer}
+#mPanel .mCheck input{width:21px;height:21px;min-height:0;margin:0;accent-color:var(--g);flex-shrink:0}
+.mTags{display:flex;flex-wrap:wrap;gap:2px 18px}
+.mChip{border:1px solid var(--l);border-radius:30px;padding:8px 14px;margin:0 -8px 6px 0;background:#fff}
+.mRow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.mRow input[type=date]{width:auto;flex:1;margin:0}
+.mUpload{position:relative;overflow:hidden}
+#mPanel .mUpload input,#mPicker .mUpload input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;font-size:0}
+.mUpload:focus-within{outline:3px solid #d6247a;outline-offset:3px}
+.mThumb{width:52px;height:52px;border-radius:8px;object-fit:cover;background:#e6e9f3;flex-shrink:0}
+.mShots{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.mShots .mThumb{display:block;width:92px;height:92px}
+.mShots .mTools{justify-content:space-between}
+.mGift{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;border-bottom:1px solid var(--l);padding-bottom:8px}
+.mGift .mOpen{display:flex;align-items:center;gap:11px;text-align:left;font-weight:500;line-height:1.25;min-width:0;grid-row:1/3}
+.mGift.off .mOpen{opacity:.5}
+.mPrice{display:flex;align-items:center;gap:6px;justify-content:flex-end}
+#mPanel .mPrice input{width:84px;margin:0;min-height:40px;padding:6px 9px;text-align:right}
+.mSpot{display:flex;width:100%;align-items:center;gap:13px;text-align:left;border-radius:10px;padding:5px}
+.mSpot .mThumb{width:68px;height:68px}
+.mSpot b,.mSpot small{display:block}.mSpot b{font-weight:600}.mSpot small{color:var(--g);text-decoration:underline;text-underline-offset:3px}
+.mSets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.mSets button{border:1px solid var(--l);border-radius:10px;padding:6px 6px 8px;background:#fff;font-size:14px;font-weight:500}
+.mSets i{display:block;height:34px;border-radius:6px;margin-bottom:6px}
+.mSets [aria-pressed=true]{outline:2px solid var(--g)}
+.mColors{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#mBubble{position:fixed;z-index:62;width:min(390px,calc(100% - 24px));background:#fff;border-radius:13px;padding:13px;box-shadow:0 14px 44px #0007}
+#mBubble textarea{margin:0}
+#mToast{position:fixed;z-index:70;left:50%;bottom:26px;transform:translate(-50%,30px);width:max-content;max-width:min(520px,92%);padding:13px 20px;border-radius:11px;background:var(--k);color:#fff;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:0 8px 30px #0005}
+#mToast.on{opacity:1;transform:translate(-50%,0)}
+#mPicker{width:min(740px,95%);background:#fafbff}
+#mPicker .mRow{padding:14px 18px;margin:0}
+.mPhotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:9px;padding:4px 18px 22px}
+.mPhotos button{border-radius:9px;overflow:hidden;aspect-ratio:1;background:#e6e9f3}
+.mPhotos img{width:100%;height:100%;object-fit:cover;display:block}
+/* Подсветка того, что можно нажать */
+.mEditing :is([data-t],[data-img],[data-panel],.addon,.ownSection){cursor:pointer}
+.mEditing :is([data-t],.addon,[data-panel],.ownSection){outline:1px dashed #d6247a8c;outline-offset:4px;border-radius:3px}
+.mEditing .mNow{outline:2px solid #d6247a}
+.mEditing #nav [data-t]{outline-offset:2px}
+@media(hover:hover){.mEditing :is([data-t],[data-img],[data-panel],.addon,.ownSection):hover{outline:2px solid #d6247a}}
+@media(max-width:1000px){#mStatus{display:none}#mBar .mMain{margin-left:auto}}
+@media(max-width:740px){
+ body.mReady{padding:0 0 64px}
+ #mBar{inset:auto 0 0;height:calc(64px + env(safe-area-inset-bottom));padding:0 8px env(safe-area-inset-bottom);gap:5px;box-shadow:0 -1px 0 var(--l),0 -6px 18px #0002}
+ #mBar .mBtn{padding:6px 9px;font-size:14px;gap:5px}
+ #mBar .mBtn:not(.mExit) svg{display:none}
+ #mBar .mExit svg{display:block}#mBar .mExit{width:42px;flex-shrink:0;border-color:transparent}#mBar .mExit span{display:none}
+ #mPanel{top:auto;bottom:calc(64px + env(safe-area-inset-bottom));height:min(74dvh,640px);width:100%;border:0;border-radius:18px 18px 0 0;overflow:hidden;box-shadow:0 -10px 40px #0006}
+ #mBubble{left:12px;right:12px;bottom:calc(74px + env(safe-area-inset-bottom));width:auto}
+ #mToast{bottom:86px}
+ .mPhotos{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:370px){#mBar .mBtn{padding:6px 7px;font-size:13px}}
+#mLogin,#mAsk{--k:#17204a;--g:#193bc5;--l:#d6dbea;font:15px/1.45 Nunito,Arial,sans-serif;color:var(--k);width:min(400px,94%);padding:26px;background:#fafbff}
+#mLogin h2,#mAsk h2{font:600 21px/1.25 Nunito,Arial,sans-serif;letter-spacing:-.015em;text-transform:none;margin-bottom:14px}
+#mLogin::backdrop{background:#101716e0}
+#mLogin .mCheck input{width:21px;height:21px;min-height:0;margin:0;accent-color:var(--g)}
+#mLogin .mWide{margin-top:10px}
+.mTrouble{color:#a22618;font-size:14px}
+
+/* Поправки к стилям страницы лофта */
+#mBar button,#mPanel button,#mBubble button,#mPicker button{letter-spacing:0}
+#mPanel i,#mPanel .mMenu i{width:auto;height:auto;background:none;border-radius:0;display:block;font-size:inherit}
+#mPanel .mSets i{display:block;width:100%;height:34px;border-radius:6px}
+.mBody h2,.mHead h2{margin:0}
+.mBody>*{margin-bottom:0}
+.mNote{margin-bottom:0;font-weight:600}.mBody>:first-child,.mBoxHead+.mNote{margin-top:0}.mBody>*+.mNote{margin-top:14px}
+#mPanel .mMenu{display:block;position:static;width:auto;padding:0;background:none;box-shadow:none;border-radius:0;font-size:15px}
+#mPanel :is(input,select,textarea),#mBubble textarea,#mLogin input{min-height:46px;border-radius:9px;border-width:1px;padding:9px 11px;font:600 16px/1.35 Nunito,Arial,sans-serif;margin-top:5px}
+#mPanel input[type=range]{padding:0;border:0;accent-color:var(--g)}
+#mPanel .mLine input,#mPanel .mPrice input{margin:0}
+#mPanel small,#mPicker small,#mLogin small{font-size:13px;font-weight:600;line-height:1.35}
+#mPanel svg,#mBar svg,#mPicker svg{flex:none}
+#mPicker{padding:0}#mPicker .mHead{position:sticky;top:0;z-index:1}
+.mReady #mini{display:none!important}
+.mReady .bill{top:84px}
+.mReady :is(section,.pad,#calc){scroll-margin-top:60px}
+.mCrop{width:100%;aspect-ratio:1/1.04;object-fit:cover;border-radius:10px;display:block;max-height:220px}
+@media(max-width:900px){.mReady .bill{top:0}}
+@media(max-width:740px){#mToast{bottom:auto;top:14px;transform:translate(-50%,-30px)}}

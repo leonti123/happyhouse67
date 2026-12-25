@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#ffa142">
+<title>Хэппи • Лофт для детских праздников в Смоленске</title>
+<link rel="icon" href="star.svg"><link rel="preload" href="fonts/DelaGothicOne-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1"><script src="early.js?v=1"></script><script defer src="data.js?v=1"></script><script defer src="app.js?v=1"></script>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1116 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+<symbol id="tel" viewBox="0 0 24 24"><path d="M3 6l3-3q1-1 2 0l3 4-2 3q1 3 5 5l3-2 4 3q1 1 0 2l-3 3C10 21 3 13 3 6Z"/></symbol>
+<symbol id="calculator" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h.2M12 12h.2M8 17h.2M12 17h.2M16 12v5"/></symbol>
+<symbol id="burst" viewBox="0 0 40 40"><path fill="currentColor" stroke="none" d="M20 0Q22 18 40 20Q22 22 20 40Q18 22 0 20Q18 18 20 0Z"/></symbol>
+</svg>
+<div id="banner" data-panel="look" hidden></div>
+<div class="demo">Демо-макет · Заявки получает разработчик</div>
+<main>
+<section class="hero">
+<header class="wrap">
+<div class="logo"><img src="star.svg" alt="" data-img="logo"><x-t data-t="brand">Хэппи</x-t></div>
+<nav id="nav"><a href="#calc"><x-t data-t="nav.calc">Калькулятор</x-t></a><a href="#loft"><x-t data-t="nav.loft">Наш лофт</x-t></a><a href="#parents"><x-t data-t="nav.reviews">Отзывы</x-t></a><a href="#contacts"><x-t data-t="nav.contacts">Контакты</x-t></a></nav>
+<a data-panel="contacts" class="phone" href="tel:+79303036670"><svg><use href="#tel"/></svg><span class="num"></span></a>
+<button id="menu" aria-label="Меню" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+</header>
+<div class="wrap stage">
+<div class="intro">
+<div class="kicker"><svg><use href="#pin"/></svg><x-t data-t="hero.place">Детский лофт в Смоленске</x-t></div>
+<h1><x-t data-t="hero.one">День</x-t> <svg viewBox="0 0 108 70" class="rays" aria-hidden="true"><path d="M8 50Q17 24 14 9M36 51L66 13M51 64L97 48"/></svg><br><x-t data-t="hero.two">рождения</x-t> <br><em data-t="hero.three">в Хэппи!</em></h1>
+<p data-t="hero.text">Весь лофт на {часы} от {будни}. Добавьте аниматора, мастер-класс и дискотеку или устройте праздник сами.</p>
+<a class="button" href="#calc"><svg><use href="#calculator"/></svg><x-t data-t="hero.btn">Рассчитать праздник</x-t><svg><use href="#arrow"/></svg></a>
+</div>
+<div class="scene">
+<svg class="streamer" viewBox="0 0 160 112" aria-hidden="true"><path d="M5 87C96 133 138 31 88 39S69 125 153 8"/></svg>
+<div class="print" data-panel="slides"><img id="mainpic" fetchpriority="high" alt="">
+<div class="caption"><button data-step="-1" aria-label="Предыдущее фото"><svg><use href="#arrow"/></svg></button><span id="cap" aria-live="polite"></span><button data-step="1" aria-label="Следующее фото"><svg><use href="#arrow"/></svg></button></div></div>
+<img class="mascot" src="star.svg" alt="" data-img="logo">
+<svg class="spark" aria-hidden="true"><use href="#burst"/></svg><svg class="spark small" aria-hidden="true"><use href="#burst"/></svg>
+</div>
+</div>
+</section>
+<section class="wrap pad" id="calc">
+<div class="label"><x-t data-t="calc.label">Калькулятор праздника</x-t></div>
+<h2 data-t="calc.title">Соберите свой праздник</h2>
+<div class="quick"><span data-t="calc.try">Попробуйте вариант с аниматором, мастер-классом и дискотекой</span><button id="example"><x-t data-t="calc.example">Собрать пример</x-t> <svg><use href="#arrow"/></svg></button></div>
+<div class="builder">
+<div class="options">
+<h3><i>1</i> <x-t data-t="calc.rent">Аренда на {часы}</x-t></h3>
+<div id="rates" data-panel="rent"><button data-rate="0"><span></span> <b></b></button><button data-rate="1"><span></span> <b></b></button></div>
+<div class="params"><label>Дата <small>если уже знаете</small><input type="date" id="date"></label>
+<div>Сколько детей<div id="stepper"><button aria-label="Убрать ребёнка" id="less">−</button><b id="kids">8</b><button aria-label="Добавить ребёнка" id="more">+</button></div></div></div>
+<label class="start"><x-t data-t="calc.start">Начало праздника</x-t><select id="start"><option value="">Пока не знаю</option></select></label>
+<p class="bad" id="busy" role="status" hidden></p>
+<p class="hint" data-t="calc.kids">До {дети} детей включено, дальше доплата {доплата} за каждого ребёнка. За детским столом до {стол} мест.</p>
+<h3><i>2</i> <x-t data-t="calc.extras">Что добавим?</x-t></h3>
+<div id="extras"></div>
+<p class="hint" data-t="calc.quest">Квест или мобильную съёмку можно запросить в пожеланиях. Стоимость уточним отдельно.</p>
+</div>
+<div class="bill">
+<h3><x-t data-t="bill.title">Ваш праздник</x-t></h3><div id="rows"></div>
+<div class="total">Итого <strong aria-live="polite" id="sum"></strong></div>
+<p id="time"></p>
+<button class="button" id="request"><x-t data-t="bill.btn">Уточнить дату</x-t><svg><use href="#arrow"/></svg></button>
+<small data-t="bill.note">Расчёт предварительный. Время и состав программы согласуем с вами.</small>
+<button class="textlink" id="reset">Сбросить выбор</button>
+</div>
+</div>
+<div id="mini" hidden><span>Итого <b></b></span><button>К расчёту ↓</button></div>
+</section>
+<section id="loft"><div class="wrap pad">
+<div class="label"><x-t data-t="loft.label">Королёвка, 9Б · ТЦ «Звёздный»</x-t></div>
+<h2 data-t="loft.title">Весь лофт для своих</h2>
+<p class="desc" data-t="loft.text">На 110 м² поместятся и шумные игры, и семейное чаепитие. Пока дети осваивают горки и лабиринт, взрослые могут устроиться за своим столом.</p>
+<div class="albums" data-panel="albums"></div>
+<div id="gallery" data-panel="albums"></div>
+<div class="info"><article><h3><x-t data-t="loft.t1">Два стола</x-t></h3><x-t data-t="loft.p1">До {стол} детей за одним, до 14 взрослых за другим. На подготовку и сервировку дадим ещё 15 минут.</x-t></article><article><h3><x-t data-t="loft.t2">Всё под рукой</x-t></h3><x-t data-t="loft.p2">Уберите торт в холодильник, разогрейте пиццу в микроволновке. Есть чайник и питьевая вода.</x-t></article><article><h3><x-t data-t="loft.t3">Для игр и танцев</x-t></h3><x-t data-t="loft.p3">В игровой есть батут и домики. Музыкальное сопровождение уже входит в аренду.</x-t></article></div>
+</div></section>
+<div class="wrap pad" id="parents">
+<div class="label"><x-t data-t="reviews.label">Из отзывов ВКонтакте</x-t></div><h2 data-t="reviews.title">Слово родителям</h2>
+<div class="info quotes" data-panel="reviews"></div>
+<a class="textlink" id="reviewsLink" target="_blank" rel="noopener"><x-t data-t="reviews.all">Все 9 отзывов в ВК ↗</x-t></a>
+</div>
+<div class="wrap pad" id="faq"><div class="faq"><div class="questions"><h2 data-t="faq.title">Перед визитом</h2>
+<figure><img alt="" data-img="faq" loading="lazy"><figcaption data-t="faq.photo">Скоро праздник!</figcaption><img src="star.svg" alt="" class="seal" data-img="logo"></figure></div>
+<div id="answers" data-panel="faq"></div>
+</div></div>
+</main>
+<footer id="contacts"><div class="wrap pad">
+<div><div class="logo"><img src="star.svg" alt="" data-img="logo"><x-t data-t="brand">Хэппи</x-t></div>
+<h2 data-t="contacts.title">Ждём вас в гости!</h2><p data-t="address">Смоленск, Королёвка, 9Б<br>ТЦ «Звёздный» · Есть парковка</p>
+<a class="textlink" target="_blank" rel="noopener" id="map"><x-t data-t="contacts.map">Открыть в 2ГИС ↗</x-t></a></div>
+<div class="contact" data-panel="contacts"><svg class="ticketStar" aria-hidden="true"><use href="#burst"/></svg><span class="label"><x-t data-t="contacts.label">Связаться с лофтом</x-t></span><a href="tel:+79303036670" class="num"></a><a class="textlink vk" target="_blank" rel="noopener"><x-t data-t="contacts.vk">Сообщество ВКонтакте ↗</x-t></a>
+<a class="button" href="#calc"><x-t data-t="contacts.btn">Рассчитать праздник ↑</x-t></a></div>
+</div><small class="wrap bottom">Демонстрационный макет · Тестовые заявки получает разработчик Леонтий · <a href="#master">Режим мастера</a></small></footer>
+<dialog id="zoom" aria-label="Фотографии Хэппи"><button class="close" aria-label="Закрыть фото">×</button><img alt="">
+<div class="lightbar"><button id="prev" aria-label="Предыдущий кадр"><svg><use href="#arrow"/></svg></button><div aria-live="polite"><b id="photoTitle"></b><small id="photoCount"></small></div><button id="next" aria-label="Следующий кадр"><svg><use href="#arrow"/></svg></button></div></dialog>
+<dialog id="order" aria-labelledby="title"><button class="close" aria-label="Закрыть">×</button>
+<h3 id="title" data-t="order.title">Уточнить дату</h3>
+<form id="lead">
+<div id="choice"></div><strong id="amount"></strong><p class="notice" data-t="order.notice">Демо-форма. Заявка придёт только разработчику Леонтию. Для брони свяжитесь с лофтом напрямую.</p>
+<label><x-t data-t="order.name">Имя</x-t><input name="name" required autocomplete="given-name" maxlength="60" placeholder="Как к вам обращаться?"></label>
+<label><x-t data-t="order.phone">Телефон</x-t><input type="tel" name="phone" autocomplete="tel" placeholder="+7 900 000-00-00" required maxlength="20"></label>
+<label><x-t data-t="order.wish">Пожелания</x-t><textarea name="comment" rows="2" maxlength="500" placeholder="Возраст детей, пожелания к программе"></textarea></label>
+<input type="hidden" name="website">
+<div id="error" role="alert" hidden>Не удалось отправить. Попробуйте ещё раз или свяжитесь с лофтом по телефону или через ВК.</div>
+<button type="submit" class="button" data-t="order.btn">Отправить тестовую заявку</button>
+</form>
+<p id="thanks" hidden role="status" data-t="order.done">Спасибо, заявка принята!</p>
+<div class="links"><a href="tel:+79303036670" class="num"></a><a target="_blank" rel="noopener" class="vk">Написать в ВК ↗</a></div>
+</dialog>
+</body></html>
