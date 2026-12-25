@@ -4,8 +4,10 @@
 @font-face{font-family:Nunito;src:url(fonts/nunito-cyrillic.woff2);font-weight:200 950;unicode-range:U+0400-04ff;font-display:swap}
 @font-face{font-family:Note;src:url(fonts/caveat-700-latin.woff2);font-display:swap}
 @font-face{font-family:Note;src:url(fonts/caveat-700-cyrillic.woff2);unicode-range:U+0400-04ff;font-display:swap}
+@font-face{font-family:NoteHead;src:url(fonts/caveat-700-latin.woff2);size-adjust:138%;font-display:swap}
+@font-face{font-family:NoteHead;src:url(fonts/caveat-700-cyrillic.woff2);size-adjust:138%;unicode-range:U+0400-04ff;font-display:swap}
 *{box-sizing:border-box}
-:root{--ink:#142d91;--navy:#11205c;--orange:#ffa142;--mint:#50efce;--cream:#fff8e8;--blue:#193bc5;--on-ink:#fff;--on-blue:#fff;--press:#10247d;--glow:#ffb552;--sun:#ffe1b4;--sea:#8ef0dc;--sea2:#b3faeb;--head:Party,sans-serif}
+:root{--ink:#142d91;--navy:#11205c;--orange:#ffa142;--mint:#50efce;--cream:#fff8e8;--blue:#193bc5;--on-ink:#fff;--on-blue:#fff;--press:#10247d;--glow:#ffb552;--sun:#ffe1b4;--sea:#8ef0dc;--sea2:#b3faeb;--pick:#c2f9e9;--head:Party,sans-serif}
 .loading body{visibility:hidden}
 x-t.blank,.blank{display:none!important}
 #banner{background:var(--mint);color:var(--ink);text-align:center;font-weight:900;padding:9px 5%;overflow-wrap:anywhere}
@@ -72,7 +74,7 @@ i{border-radius:50%;height:44px;width:44px;display:grid;place-items:center;backg
 #rates button,.addon{background:white;border:2px solid #e4dcc7;border-radius:22px;text-align:left;padding:17px;color:var(--ink);font-weight:900}
 #rates button{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
 #rates b,.addon b{font-weight:1000}
-#rates button[aria-pressed=true],.addon:has(input:checked){background:#c2f9e9;border-color:var(--ink)}
+#rates button[aria-pressed=true],.addon:has(input:checked){background:var(--pick);border-color:var(--ink)}
 #rates button:hover,.addon:hover{border-color:var(--blue)}
 .params{align-items:end;margin:22px 0 10px;font-weight:900}
 small,.hint,.addon small,.bill p,.bill small{font-size:16px;line-height:1.4;font-weight:700;color:#515877}
@@ -356,7 +358,10 @@ footer .wrap{padding-top:23px;display:block}
 .ownSection p{font-size:19px;line-height:1.5;margin:20px 0 26px;overflow-wrap:anywhere}
 .ownSection h2{overflow-wrap:anywhere}
 .ownSection>img{display:block;width:100%;aspect-ratio:1.1;object-fit:cover;border-radius:26px}
-#loft+.ownSection,#loft+#faq{padding-top:70px}
+#faq.afterWave{padding-top:85px}
+.albums.many{flex-wrap:wrap;max-width:100%;border-radius:30px}
+@media(min-width:901px){#loft .albums.many{position:static}}
+@media(max-width:900px){#faq.afterWave{padding-top:58px}}
 footer .bottom{display:block;padding:0 0 26px;font-size:14px;color:var(--ink)}
 footer .bottom a{text-decoration:underline;text-underline-offset:3px}
 .contact .textlink{margin-top:12px}

@@ -91,6 +91,7 @@ function showPhoto(n){
 function showAlbum(index){
  album=site.albums[index]?index:0
  $('.albums').hidden=site.albums.length<2
+ $('.albums').classList.toggle('many',site.albums.length>2||site.albums.reduce((n,a)=>n+a.title.length,0)>26)
  $('.albums').replaceChildren(...site.albums.map((a,i)=>{
   const b=el('button','',a.title)
   b.dataset.album=i
@@ -289,7 +290,7 @@ const dial=()=>{
  const n=site.contacts.phone.replace(/\D/g,'')
  return '+'+(n.length===11&&n[0]==='8'?'7'+n.slice(1):n)
 }
-const fonts={Party:'Party,sans-serif',Nunito:'Nunito,sans-serif',Note:'Note,cursive'}
+const fonts={Party:'Party,sans-serif',Nunito:'Nunito,sans-serif',Note:'NoteHead,cursive'}
 const COLORS=['orange','ink','blue','mint','cream']
 const light=hex=>[1,3,5].reduce((sum,i,j)=>{
  const v=parseInt(hex.slice(i,i+2),16)/255
@@ -307,6 +308,7 @@ function paintLook(){
   css.setProperty('--glow',`color-mix(in srgb,${look.orange} 82%,white)`)
   css.setProperty('--sun',`color-mix(in srgb,${look.orange} 32%,white)`)
   css.setProperty('--sea',`color-mix(in srgb,${look.mint} 64%,white)`)
+  css.setProperty('--pick',`color-mix(in srgb,${look.mint} 34%,white)`)
   css.setProperty('--sea2',`color-mix(in srgb,${look.mint} 36%,white)`)
  }
  css.setProperty('--head',fonts[look.font]||fonts.Party)
@@ -338,6 +340,9 @@ function paintSections(){
   const a=$('#nav a[href="#'+row.id+'"]')
   if(a){a.hidden=node.hidden;$('#nav a[href="#contacts"]').before(a)}
  }
+ // Раздел сразу после волны отступает от неё, даже если соседний скрыт
+ const seen=[...foot.children].filter(n=>!n.hidden)
+ seen.forEach((n,i)=>n.classList.toggle('afterWave',seen[i-1]?.id==='loft'))
  $$('a.button[href="#calc"]').forEach(a=>{if(!a.closest('.ownSection'))a.hidden=$('#calc').hidden})
 }
 function paintContacts(){
@@ -394,7 +399,7 @@ function openMaster(){
  if(window.masterMode||location.hash!=='#master')return
  window.masterMode=true
  const css=document.createElement('link'),js=document.createElement('script')
- css.rel='stylesheet';css.href='master.css?v=1';js.src='master.js?v=1'
+ css.rel='stylesheet';css.href='master.css?v=2';js.src='master.js?v=2'
  js.onerror=()=>{window.masterMode=false}
  document.head.append(css,js)
 }
